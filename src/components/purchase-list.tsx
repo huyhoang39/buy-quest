@@ -1,25 +1,27 @@
 "use client";
 
 import { usePurchaseStore } from "@/stores/purchase-store";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
 import { PurchaseItem } from "./purchase-item";
 
 export function PurchaseList() {
   const items = usePurchaseStore((state) => state.items);
 
   return (
-    <section className="rounded-lg border p-4">
-      <h2 className="text-lg font-semibold">Purchase List</h2>
+    <Card>
+      <CardHeader>
+        <CardTitle>Purchase List</CardTitle>
+      </CardHeader>
 
-      <div className="mt-2">
-        {items.map((item) => (
-          <PurchaseItem
-            key={item.id}
-            id={item.id}
-            name={item.name}
-            price={item.price}
-          />
+      <CardContent>
+        {items.map((item, index) => (
+          <div key={item.id}>
+            {index > 0 && <Separator />}
+            <PurchaseItem id={item.id} name={item.name} price={item.price} />
+          </div>
         ))}
-      </div>
-    </section>
+      </CardContent>
+    </Card>
   );
 }

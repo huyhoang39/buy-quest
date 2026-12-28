@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { FloatingActions } from "@/components/floating-actions";
 import { PurchaseStoreHydration } from "@/components/providers/purchase-store-hydration";
 import { ThemeProvider } from "@/components/providers/theme-provider";
+import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -19,6 +21,8 @@ export default function RootLayout({
         <ThemeProvider>
           <PurchaseStoreHydration />
           {children}
+          <FloatingActions />
+          <Toaster position="top-right" />
         </ThemeProvider>
       </body>
     </html>

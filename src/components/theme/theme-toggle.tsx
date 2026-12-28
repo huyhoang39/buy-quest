@@ -2,6 +2,16 @@
 
 import { useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 const subscribe = () => () => {};
 const getSnapshot = () => true;
@@ -17,25 +27,29 @@ export function ThemeToggle() {
 
   if (!mounted) {
     return (
-      <button
-        type="button"
-        className="rounded-md border px-3 py-1.5 text-sm"
-        disabled
-      >
+      <Button variant="outline" size="sm" disabled>
         Theme
-      </button>
+      </Button>
     );
   }
 
-  const isDark = theme === "dark";
-
   return (
-    <button
-      type="button"
-      onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="hover:bg-muted rounded-md border px-3 py-1.5 text-sm"
-    >
-      {isDark ? "Light Mode" : "Dark Mode"}
-    </button>
+    <DropdownMenu>
+      <DropdownMenuTrigger render={<Button variant="outline" size="sm" />}>
+        Theme
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuGroup>
+          <DropdownMenuLabel>Appearance</DropdownMenuLabel>
+          <DropdownMenuRadioGroup
+            value={theme === "dark" ? "dark" : "light"}
+            onValueChange={setTheme}
+          >
+            <DropdownMenuRadioItem value="light">Light</DropdownMenuRadioItem>
+            <DropdownMenuRadioItem value="dark">Dark</DropdownMenuRadioItem>
+          </DropdownMenuRadioGroup>
+        </DropdownMenuGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }

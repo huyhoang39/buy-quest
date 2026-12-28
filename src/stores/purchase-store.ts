@@ -15,24 +15,8 @@ type PurchaseStore = {
 export const usePurchaseStore = create<PurchaseStore>()(
   persist(
     (set, get) => ({
-      balance: 5_000_000,
-      items: [
-        {
-          id: "1",
-          name: "Mechanical Keyboard",
-          price: 1_500_000,
-        },
-        {
-          id: "2",
-          name: "Headphones",
-          price: 2_000_000,
-        },
-        {
-          id: "3",
-          name: "Monitor",
-          price: 4_000_000,
-        },
-      ],
+      balance: 0,
+      items: [],
       addItem: (name, price) =>
         set((state) => ({
           items: [
