@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PurchaseStoreHydration } from "@/components/providers/purchase-store-hydration";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import "./globals.css";
 
@@ -15,7 +16,10 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <PurchaseStoreHydration />
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );
