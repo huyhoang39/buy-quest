@@ -30,6 +30,8 @@ const MOCK_ITEMS = [
 
 export function FloatingActions() {
   const addItem = usePurchaseStore((state) => state.addItem);
+  const deleteAllItems = usePurchaseStore((state) => state.deleteAllItems);
+  const addBalance = usePurchaseStore((state) => state.addBalance);
   const [isOpen, setIsOpen] = useState(false);
 
   function handleGenerateMockData() {
@@ -51,6 +53,20 @@ export function FloatingActions() {
     });
 
     toast.success(`${count} mock items generated.`);
+    setIsOpen(false);
+  }
+
+  function deleteAllData() {
+    deleteAllItems();
+
+    toast.success(`All items deleted.`);
+    setIsOpen(false);
+  }
+
+  function add1Million() {
+    addBalance(1000000);
+
+    toast.success(`Add 1,000,000 to the balance.`);
     setIsOpen(false);
   }
 
@@ -84,6 +100,22 @@ export function FloatingActions() {
             onClick={handleGenerateMockData}
           >
             Generate Mock Data
+          </Button>
+
+          <Button
+            variant="outline"
+            className="w-full justify-start"
+            onClick={deleteAllData}
+          >
+            Delete All Data
+          </Button>
+
+          <Button
+            variant="outline"
+            className="w-full justify-start"
+            onClick={add1Million}
+          >
+            Add 1 million to the balance
           </Button>
         </PopoverContent>
       </Popover>

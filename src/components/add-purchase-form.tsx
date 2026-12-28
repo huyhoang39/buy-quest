@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { SubmitEvent, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { usePurchaseStore } from "@/stores/purchase-store";
 import { Button } from "@/components/ui/button";
@@ -14,7 +14,7 @@ export function AddPurchaseForm() {
   const [name, setName] = useState("");
   const [price, setPrice] = useState("");
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
 
     const parsedPrice = Number(price);
