@@ -1,14 +1,12 @@
 "use client";
 
-import { useState } from "react";
-import { Package } from "lucide-react";
-import confetti from "canvas-confetti";
-import { toast } from "sonner";
 import { usePurchaseStore } from "@/stores/purchase-store";
 import type { PurchaseItem as PurchaseItemType } from "@/types/purchase";
+import confetti from "canvas-confetti";
+import { Package } from "lucide-react";
+import { useState } from "react";
+import { toast } from "sonner";
 
-import { Button } from "@/components/ui/button";
-import { Progress } from "@/components/ui/progress";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -19,6 +17,9 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { Progress } from "@/components/ui/progress";
+import Image from "next/image";
+import { CompleteButton } from "./complete-button";
 
 type PurchaseItemProps = {
   item: PurchaseItemType;
@@ -42,8 +43,8 @@ export function PurchaseItem({ item }: PurchaseItemProps) {
       : 0;
 
   const progressText = isPurchased
-    ? `${item.price.toLocaleString("vi-VN")} / ${item.price.toLocaleString("vi-VN")} VND`
-    : `${balance.toLocaleString("vi-VN")} / ${item.price.toLocaleString("vi-VN")} VND`;
+    ? `${item.price.toLocaleString("vi-VN")} / ${item.price.toLocaleString("vi-VN")}`
+    : `${balance.toLocaleString("vi-VN")} / ${item.price.toLocaleString("vi-VN")}`;
 
   function handleConfirmPurchase() {
     const success = buyItem(item.id);
@@ -70,40 +71,57 @@ export function PurchaseItem({ item }: PurchaseItemProps) {
         if (!open) setDialogMode(null);
       }}
     >
-      <div className="flex items-center gap-3 py-4">
+      <div className="flex w-full">
         {/* Category icon */}
-        <div className="bg-muted flex size-10 shrink-0 items-center justify-center rounded-md">
-          <Package className="text-muted-foreground size-5" />
-        </div>
+        <div className="bg-a-card flex flex-1 items-center gap-4 px-4 py-4">
+          <Package className="text-muted-foreground size-15" />
 
-        {/* Item information */}
-        <div className="min-w-0 flex-1 space-y-2">
-          <p className="font-medium">{item.name}</p>
+          {/* Item information */}
+          <div className="min-w-0 flex-1 space-y-3">
+            <p className="text-2xl font-medium">{item.name}</p>
 
-          <div className="relative">
-            <Progress value={progress} className="gap-0" />
-            <span className="pointer-events-none absolute inset-0 flex items-center justify-center text-xs font-medium">
-              {progressText}
-            </span>
+            <div className="relative">
+              <Progress value={progress} className="gap-0" />
+              <span className="font-inter pointer-events-none absolute inset-0 flex items-center justify-center text-xs font-medium">
+                {progressText}
+              </span>
+            </div>
           </div>
         </div>
 
         {/* Fixed-width action area */}
-        <div className="flex w-36 shrink-0 justify-end">
+        <div className="bg-a-card-tail relative flex w-36 shrink-0 items-center justify-center py-2">
           {isPurchased && item.purchasedAt ? (
-            <p className="text-muted-foreground w-full text-right text-xs whitespace-nowrap">
-              Purchased on{" "}
-              {new Date(item.purchasedAt).toLocaleDateString("vi-VN")}
-            </p>
+            <>
+              <Image
+                className="h-23 w-32"
+                alt="purchase-complete"
+                src="/images/purchase-complete.webp"
+                width={128}
+                height={92}
+              />
+              <span className="text-muted bg-muted-foreground font-inter absolute block w-full text-center text-base whitespace-nowrap">
+                {new Date(item.purchasedAt).toLocaleDateString("vi-VN")}
+              </span>
+            </>
+          ) : !canAfford ? (
+            <>
+              <Image
+                className="size-23"
+                alt="purchase-unavailable"
+                src="/images/purchase-unavailable.webp"
+                width={92}
+                height={92}
+              />
+              <span className="text-a-card absolute text-2xl whitespace-nowrap">
+                {progress.toFixed(1)}%
+              </span>
+            </>
           ) : (
-            <Button
-              type="button"
-              size="sm"
+            <CompleteButton
               disabled={!canAfford}
               onClick={() => setDialogMode("confirm")}
-            >
-              Buy
-            </Button>
+            />
           )}
         </div>
       </div>

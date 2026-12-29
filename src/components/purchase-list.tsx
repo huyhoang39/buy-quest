@@ -1,24 +1,28 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { usePurchaseStore } from "@/stores/purchase-store";
 import type { PurchaseItem as PurchaseItemType } from "@/types/purchase";
+import { useEffect, useState } from "react";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
 import { PurchaseItem } from "./purchase-item";
 
-function sortPurchaseItems(items: PurchaseItemType[]) {
-  const unpurchasedItems = items.filter((item) => item.purchasedAt === null);
+function sortPurchaseItems(items: PurchaseItemType[], balance: number) {
+  const purchasableItems = items.filter(
+    (item) => item.purchasedAt === null && item.price <= balance,
+  );
+  const unpurchasableItems = items.filter(
+    (item) => item.purchasedAt === null && item.price > balance,
+  );
 
   const purchasedItems = items.filter((item) => item.purchasedAt !== null);
   // .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
 
-  return [...unpurchasedItems, ...purchasedItems];
+  return [...purchasableItems, ...unpurchasableItems, ...purchasedItems];
 }
 
 export function PurchaseList() {
   const items = usePurchaseStore((state) => state.items);
+  const balance = usePurchaseStore((state) => state.balance);
 
   const [orderedIds, setOrderedIds] = useState<string[] | null>(null);
 
@@ -26,7 +30,7 @@ export function PurchaseList() {
   useEffect(() => {
     const initializeOrder = () => {
       const currentItems = usePurchaseStore.getState().items;
-      const sortedItems = sortPurchaseItems(currentItems);
+      const sortedItems = sortPurchaseItems(currentItems, balance);
 
       setOrderedIds(sortedItems.map((item) => item.id));
     };
@@ -49,19 +53,14 @@ export function PurchaseList() {
           .filter((item): item is PurchaseItemType => item !== undefined);
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Purchase List</CardTitle>
-      </CardHeader>
-
-      <CardContent>
-        {displayItems.map((item, index) => (
+    <div className="mt-5 max-w-full">
+      <div className="grid max-h-177 w-[calc(100%+24px)] scrollbar-gutter-stable gap-3 overflow-y-auto pr-4">
+        {displayItems.map((item) => (
           <div key={item.id}>
-            {index > 0 && <Separator />}
             <PurchaseItem item={item} />
           </div>
         ))}
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 }

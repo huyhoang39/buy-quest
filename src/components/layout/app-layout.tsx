@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { ThemeToggle } from "../theme/theme-toggle";
 
 type AppLayoutProps = {
   children: ReactNode;
@@ -16,8 +15,6 @@ export function AppLayout({ children }: AppLayoutProps) {
             Manage your planned purchases
           </p>
         </div>
-
-        <ThemeToggle />
       </header>
 
       {children}
