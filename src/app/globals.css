@@ -120,6 +120,11 @@
   border-color: var(--border);
 }
 
+html {
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
 body {
   background: linear-gradient(to bottom, #0d1218, #d4e2ff);
   color: var(--foreground);
@@ -143,4 +148,72 @@ body {
 
   border: 1px solid transparent;
   background-clip: content-box;
+}
+
+/* navigation - active item */
+.nav-active-ring::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 4px solid var(--primary);
+  border-radius: 9999px;
+  pointer-events: none;
+
+  animation: active-ring-expand 250ms ease-out forwards;
+}
+
+@keyframes active-ring-expand {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-active-ring::after {
+    animation: none;
+  }
+}
+
+/* purchase list and balance */
+@keyframes fade-in-down {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-down {
+  animation: fade-in-down 500ms ease-out both;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 500ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in-down,
+  .animate-fade-in-up {
+    animation: none;
+  }
 }

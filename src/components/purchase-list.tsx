@@ -53,8 +53,8 @@ export function PurchaseList() {
           .filter((item): item is PurchaseItemType => item !== undefined);
 
   return (
-    <div className="mt-5 max-w-full">
-      <div className="grid max-h-177 w-[calc(100%+24px)] scrollbar-gutter-stable gap-3 overflow-y-auto pr-4">
+    <div className="animate-fade-in-up mt-5 max-h-[calc(100%-64px)] max-w-full flex-1">
+      <div className="grid max-h-full w-[calc(100%+24px)] scrollbar-gutter-stable gap-3 overflow-y-auto pr-4">
         {displayItems.map((item) => (
           <div key={item.id}>
             <PurchaseItem item={item} />
