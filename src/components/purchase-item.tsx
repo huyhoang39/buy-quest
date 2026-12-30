@@ -4,22 +4,23 @@ import { usePurchaseStore } from "@/stores/purchase-store";
 import type { PurchaseItem as PurchaseItemType } from "@/types/purchase";
 import confetti from "canvas-confetti";
 import { Package } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { toast } from "sonner";
 
+import { Button } from "@/components/ui/button";
 import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
+  Dialog,
+  DialogClose,
+  DialogConfirm,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Progress } from "@/components/ui/progress";
 import Image from "next/image";
 import { CompleteButton } from "./complete-button";
+import { Input } from "./ui/input";
 
 type PurchaseItemProps = {
   item: PurchaseItemType;
@@ -32,6 +33,8 @@ export function PurchaseItem({ item }: PurchaseItemProps) {
 
   const balance = usePurchaseStore((state) => state.balance);
   const buyItem = usePurchaseStore((state) => state.buyItem);
+
+  const confirmInputRef = useRef<HTMLInputElement>(null);
 
   const isPurchased = item.purchasedAt !== null;
   const canAfford = balance >= item.price;
@@ -47,6 +50,12 @@ export function PurchaseItem({ item }: PurchaseItemProps) {
     : `${balance.toLocaleString("vi-VN")} / ${item.price.toLocaleString("vi-VN")}`;
 
   function handleConfirmPurchase() {
+    const inputValue = confirmInputRef.current?.value;
+    if (inputValue !== item.name) {
+      // TODO: add notification when unable to purchase
+      return;
+    }
+
     const success = buyItem(item.id);
 
     if (!success) {
@@ -65,7 +74,7 @@ export function PurchaseItem({ item }: PurchaseItemProps) {
   }
 
   return (
-    <AlertDialog
+    <Dialog
       open={dialogMode !== null}
       onOpenChange={(open) => {
         if (!open) setDialogMode(null);
@@ -126,54 +135,52 @@ export function PurchaseItem({ item }: PurchaseItemProps) {
         </div>
       </div>
 
-      <AlertDialogContent>
+      <DialogContent>
         {dialogMode === "confirm" && (
           <>
-            <AlertDialogHeader>
-              <AlertDialogTitle>Confirm purchase?</AlertDialogTitle>
-              <AlertDialogDescription>
-                Are you sure you want to buy <strong>{item.name}</strong> for{" "}
-                <strong>{item.price.toLocaleString("vi-VN")} VND</strong>?
-              </AlertDialogDescription>
-            </AlertDialogHeader>
+            <DialogHeader>
+              <DialogTitle>Confirm purchase?</DialogTitle>
+            </DialogHeader>
 
-            <AlertDialogFooter>
-              <AlertDialogCancel>Cancel</AlertDialogCancel>
-              <AlertDialogAction onClick={handleConfirmPurchase}>
+            <div className="flex flex-col gap-5 p-5 pb-0">
+              <div>
+                This action can't be undone so make sure that you've already
+                purchased the item before you confirm.
+              </div>
+              <div>
+                Please type{" "}
+                <span className="text-a-hightlight">'{item.name}'</span> to
+                confirm you have already purchased the item.
+              </div>
+              <Input type="text" ref={confirmInputRef} />
+            </div>
+
+            <DialogFooter>
+              <DialogClose>Cancel</DialogClose>
+              <DialogConfirm onClick={handleConfirmPurchase}>
                 Confirm
-              </AlertDialogAction>
-            </AlertDialogFooter>
+              </DialogConfirm>
+            </DialogFooter>
           </>
         )}
 
         {dialogMode === "success" && (
           <>
-            <AlertDialogHeader className="flex flex-col items-center gap-3 py-3 text-center">
-              <div
-                className="mx-auto text-6xl leading-none"
-                role="img"
-                aria-label="Excited face"
-              >
-                🤩
+            <div className="px-5 pt-3 pb-0">
+              <div className="text-center text-2xl">You obtained</div>
+              <div className="text-a-hightlight py-10 text-center text-4xl">
+                {item.name}
               </div>
+            </div>
 
-              <AlertDialogTitle className="mx-auto text-center">
-                Yay, you bought the{" "}
-                <span className="text-primary">{item.name}</span>. Congrats!
-              </AlertDialogTitle>
-            </AlertDialogHeader>
-
-            <AlertDialogFooter>
-              <AlertDialogAction
-                className="w-full"
-                onClick={() => setDialogMode(null)}
-              >
+            <DialogFooter>
+              <DialogConfirm onClick={() => setDialogMode(null)}>
                 Awesome!
-              </AlertDialogAction>
-            </AlertDialogFooter>
+              </DialogConfirm>
+            </DialogFooter>
           </>
         )}
-      </AlertDialogContent>
-    </AlertDialog>
+      </DialogContent>
+    </Dialog>
   );
 }

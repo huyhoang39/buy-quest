@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
 :root {
   color-scheme: light;
@@ -52,6 +53,10 @@
   --a-card-tail: #1c1d21;
 
   --a-title: #0f1011;
+
+  --a-dialog: #121313;
+  --a-dialog-cancel: #020302;
+  --a-hightlight: #ba9d48;
 }
 
 /* Tailwind CSS v4 theme mappings */
@@ -114,6 +119,10 @@
   --color-a-card: var(--a-card);
   --color-a-card-tail: var(--a-card-tail);
   --color-a-title: var(--a-title);
+
+  --color-a-dialog: var(--a-dialog);
+  --color-a-dialog-cancel: var(--a-dialog-cancel);
+  --color-a-hightlight: var(--a-hightlight);
 }
 
 * {
@@ -128,7 +137,19 @@ html {
 body {
   background: linear-gradient(to bottom, #0d1218, #d4e2ff);
   color: var(--foreground);
+
+  /* cursor:
+    url("/images/sword-cursor.png") 36 36,
+    auto; */
 }
+
+/* button,
+a,
+[role="button"] {
+  cursor:
+    url("/images/sword-cursor.png") 36 36,
+    auto;
+} */
 
 /* scrollbar */
 /* Set exact width */
